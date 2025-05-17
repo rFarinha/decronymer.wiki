@@ -22,32 +22,6 @@ If Decronymer doesn't start:
 3. Check system logs for errors
 4. Ensure you have the correct version for your operating system
 
-### Restart Procedure
-
-If you encounter any issues, try this restart procedure:
-
-1. Exit Decronymer completely (right-click tray icon > Exit)
-2. Wait a few seconds
-3. Start Decronymer again
-4. Right-click the tray icon and select "Refresh"
-
-### Check Debug Logs
-
-To enable debug logging:
-
-1. Open `main.js` (if you built from source) or contact support
-2. Set `debugMode = true`
-3. Run the application from the command line to see debug output:
-   ```bash
-   # Windows (Command Prompt as Administrator)
-   cd C:\path\to\Decronymer
-   Decronymer.exe
-   
-   # macOS/Linux
-   cd /path/to/Decronymer
-   ./Decronymer
-   ```
-
 ## Notification Issues
 
 ### No Notifications Appearing
@@ -55,10 +29,12 @@ To enable debug logging:
 If acronyms are not triggering notifications:
 
 1. Make sure you have at least one file activated in the "Active Texts" menu
-2. Check that the copied text exactly matches an acronym in your files
-3. Verify your system allows notifications from Decronymer
-4. Try disabling "muteNotifications" in settings.json
-5. Increase the "notificationDuration_ms" value
+2. Make sure the acronym is not bigger than `maxAcronymChars` (default: 15)
+3. Ensure the acronym is copied exactly (case-sensitive)
+3. Check that the copied text exactly matches an acronym in your files
+4. Verify your system allows notifications from Decronymer
+5. Check if OS is not in focus mode due to e.g. MS teams
+6. Some applications use special clipboard formats - try copying from a plain text editor
 
 ### System Notification Settings
 
@@ -82,14 +58,6 @@ This varies by distribution, but generally:
 ## Clipboard Detection Issues
 
 ### Acronyms Not Being Detected
-
-If copying an acronym doesn't trigger a notification:
-
-1. Check that the acronym exists in one of your activated files
-2. Ensure the acronym is copied exactly (case-sensitive)
-3. Verify the acronym is not longer than `maxAcronymChars` (default: 15)
-4. Try increasing the `clipboardTimer_ms` setting to check the clipboard less frequently
-5. Some applications use special clipboard formats - try copying from a plain text editor
 
 ### Performance Issues
 
